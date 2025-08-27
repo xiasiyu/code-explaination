@@ -1,0 +1,44 @@
+name: run integration test
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - closed
+    branches:
+      - main
+      - master
+
+jobs:
+  integration-test:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: 3.9
+
+      - name: Install dependencies
+        run: |
+          curl -sSL https://install.python-poetry.org | python3 -
+          export PATH="/root/.local/bin:$PATH"
+          poetry config virtualenvs.create false && poetry install
+
+      - name: Run integration test
+        run: |
+          # Replace with your integration test command
+          pip install pytest
+          pytest tests/integration_test
+

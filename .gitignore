@@ -1,0 +1,10 @@
+.env
+.idea
+.venv
+**/.pyc
+**/.pytest_cache/
+**/__pycache__/
+benchmarks/**
+.DS_Store
+docker/volumes
+benchmarks

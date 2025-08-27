@@ -1,0 +1,36 @@
+@startuml
+
+title 测试代理自动生成流程
+
+start
+
+:根据配置读取workspace中的全部代码;
+
+:除黑名单之外的代码转为 ProgramFile 集合;
+
+:遍历 ProgramFile 集合中的每一个文件;
+
+while (对每个 ProgramFile) is (是)
+  :LLM阅读整个文件并解释每个function的实现;
+
+  :对每个function，LLM通过该方法的AST和解释生成测试用例文本描述;
+
+  :利用方法的AST和测试用例文本，指导LLM生成单元测试;
+
+  if (配置中有review=true) then (是)
+    :让LLM审核生成的测试并保存到结果中;
+  endif
+
+  if (配置中有evaluation=true) then (是)
+    :根据语言llm自动选择tools进行单元测试验证;
+  endif
+
+  :合并生成内容到文件中;
+
+endwhile
+
+:代理执行结束;
+
+stop
+
+@enduml

@@ -1,0 +1,50 @@
+name: Lint and Test
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - closed
+    branches:
+      - main
+      - master
+
+jobs:
+  lint-and-test:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: 3.9
+
+      - name: Install dependencies
+        run: |
+          curl -sSL https://install.python-poetry.org | python3 -
+          export PATH="/root/.local/bin:$PATH"
+          poetry config virtualenvs.create false && poetry install
+
+
+
+      - name: Run linting
+        run: |
+          # Replace with your linting command
+          pip install pylint
+          make lint
+
+      - name: Run tests
+        run: |
+          # Replace with your test command
+          pip install pytest
+          make test
